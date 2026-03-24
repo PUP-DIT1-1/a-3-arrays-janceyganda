@@ -1,0 +1,85 @@
+import java.util.Scanner;
+
+public class StudentRecordSystem {
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+        final int SIZE = 10;
+
+        String[] studentNames = new String[SIZE];
+        double[] studentGrades = new double[SIZE];
+
+        System.out.println("=== Student Record System ===");
+
+        int i = 0;
+        while (i < SIZE) {
+            System.out.print("Enter name of student " + (i + 1) + ": ");
+            studentNames[i] = input.nextLine();
+
+            System.out.print("Enter grade: ");
+            studentGrades[i] = input.nextDouble();
+            input.nextLine(); // clear buffer
+
+            i++;
+        }
+
+        double total = 0;
+        for (double grade : studentGrades) {
+            total += grade;
+        }
+        double avg = total / SIZE;
+
+        System.out.println("\nAverage Grade: " + avg);
+
+        double highest = studentGrades[0];
+        double lowest = studentGrades[0];
+
+        for (double grade : studentGrades) {
+            if (grade > highest) highest = grade;
+            if (grade < lowest) lowest = grade;
+        }
+
+        System.out.println("Highest Grade: " + highest);
+        System.out.println("Lowest Grade: " + lowest);
+
+        for (int x = 0; x < SIZE - 1; x++) {
+            for (int y = 0; y < SIZE - x - 1; y++) {
+                if (studentGrades[y] < studentGrades[y + 1]) {
+
+                    double tempG = studentGrades[y];
+                    studentGrades[y] = studentGrades[y + 1];
+                    studentGrades[y + 1] = tempG;
+
+                    String tempN = studentNames[y];
+                    studentNames[y] = studentNames[y + 1];
+                    studentNames[y + 1] = tempN;
+                }
+            }
+        }
+
+        System.out.println("\nSorted Records (Highest to Lowest):");
+        for (int x = 0; x < SIZE; x++) {
+            System.out.println((x + 1) + ". " + studentNames[x] + " - " + studentGrades[x]);
+        }
+
+        System.out.print("\nSearch student name: ");
+        String nameSearch = input.nextLine();
+
+        boolean isFound = false;
+
+        for (int x = 0; x < SIZE; x++) {
+            if (studentNames[x].equalsIgnoreCase(nameSearch)) {
+                System.out.println("Record Found:");
+                System.out.println(studentNames[x] + " has a grade of " + studentGrades[x]);
+                isFound = true;
+                break;
+            }
+        }
+
+        if (!isFound) {
+            System.out.println("No record found.");
+        }
+
+        input.close();
+    }
+}
